@@ -1,0 +1,8 @@
+# Keep raw uncurated photos and archive out of Git so only optimized web photos in assets/photos/ are published
+Photos-1-001.zip
+/2026*.jpg
+/Messenger_creation_*.jpeg
+/Screenshot*.jpg
+/Screenshot*.png
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+# Exclude raw source photos and zip from Vercel deployment for speed & privacy
+Photos-1-001.zip
+2026*.jpg
+Messenger_creation_*.jpeg
+Screenshot*.jpg
+Screenshot*.png
+README.md
