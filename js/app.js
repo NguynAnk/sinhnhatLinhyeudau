@@ -36,10 +36,12 @@
 
   let musicMode = "none"; // "none" | "mp3" | "youtube"
   let isMusicPlaying = false;
+  let userPausedMusic = false;
   let isMusicDrawerOpen = false;
   let ytPlayer = null;
   let ytPlayerReady = false;
   let ytPendingPlay = false;
+  let ytFallbackTimer = null;
 
   let cakeBlown = false;
   let micStream = null;
@@ -950,26 +952,69 @@
     audio.volume = 0.45;
     musicMode = "mp3";
     fab.classList.remove("hidden");
+    setMusicPlayingUI(false);
 
-    fab.addEventListener("click", toggleLocalMp3);
+    fab.addEventListener("click", () => toggleLocalMp3(true));
     audio.addEventListener("error", () => {
       musicMode = "none";
       fab.classList.add("hidden");
     });
+
+    // Try autoplay immediately, and unlock on very first user gesture if browser blocks initial autoplay
+    audio
+      .play()
+      .then(() => setMusicPlayingUI(true))
+      .catch(() => bindFirstGestureAutoplay());
   }
 
-  function toggleLocalMp3() {
+  function toggleLocalMp3(isManual) {
     if (musicMode !== "mp3") return;
     const audio = $("bg-audio");
     if (audio.paused) {
+      userPausedMusic = false;
       audio
         .play()
         .then(() => setMusicPlayingUI(true))
         .catch(() => {});
     } else {
+      if (isManual) userPausedMusic = true;
       audio.pause();
       setMusicPlayingUI(false);
     }
+  }
+
+  function bindFirstGestureAutoplay() {
+    const onFirstInteraction = (e) => {
+      // Do not fight an explicit click on the music toggle button itself
+      if (e.target && e.target.closest && e.target.closest("#music-fab, #music-drawer")) {
+        return;
+      }
+      if (userPausedMusic || isMusicPlaying) {
+        cleanup();
+        return;
+      }
+      if (musicMode === "mp3") {
+        const audio = $("bg-audio");
+        audio
+          .play()
+          .then(() => {
+            setMusicPlayingUI(true);
+            cleanup();
+          })
+          .catch(() => {});
+      } else if (musicMode === "youtube") {
+        playYoutubeSoftly(false);
+        cleanup();
+      }
+    };
+
+    const cleanup = () => {
+      document.removeEventListener("pointerdown", onFirstInteraction, true);
+      document.removeEventListener("keydown", onFirstInteraction, true);
+    };
+
+    document.addEventListener("pointerdown", onFirstInteraction, true);
+    document.addEventListener("keydown", onFirstInteraction, true);
   }
 
   function initYoutubeMusic(videoId) {
@@ -981,6 +1026,8 @@
 
     musicMode = "youtube";
     fab.classList.remove("hidden");
+    setMusicPlayingUI(false);
+    bindFirstGestureAutoplay();
 
     // Load YouTube IFrame Player API cleanly once
     window.onYouTubeIframeAPIReady = function () {
@@ -988,6 +1035,7 @@
       ytPlayer = new window.YT.Player("yt-music-mount", {
         videoId: videoId,
         playerVars: {
+          autoplay: 1,
           playsinline: 1,
           loop: 1,
           playlist: videoId,
@@ -1001,8 +1049,11 @@
             ytPlayerReady = true;
             try {
               ev.target.setVolume(65);
+              if (!userPausedMusic) {
+                ev.target.playVideo();
+              }
             } catch (_) {}
-            if (ytPendingPlay) {
+            if (ytPendingPlay && !userPausedMusic) {
               ytPendingPlay = false;
               try {
                 ev.target.playVideo();
@@ -1010,9 +1061,17 @@
             }
           },
           onStateChange: function (ev) {
-            // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
+            // 1 = PLAYING, 2 = PAUSED, 0 = ENDED, 3 = BUFFERING
             if (ev.data === 1) {
+              if (ytFallbackTimer) {
+                clearTimeout(ytFallbackTimer);
+                ytFallbackTimer = null;
+              }
               setMusicPlayingUI(true);
+              // Auto-tuck fallback drawer smoothly once playback starts
+              if (isMusicDrawerOpen) {
+                setTimeout(() => setMusicDrawerOpen(false), 900);
+              }
             } else if (ev.data === 2 || ev.data === 0) {
               setMusicPlayingUI(false);
             }
@@ -1030,11 +1089,20 @@
       document.head.appendChild(tag);
     }
 
-    // Floating button toggles the mini music drawer (and tries to start playing on first open!)
+    // Direct 1-tap Play / Pause toggle on the floating pill button
     fab.addEventListener("click", () => {
-      setMusicDrawerOpen(!isMusicDrawerOpen);
-      if (isMusicDrawerOpen && !isMusicPlaying) {
-        playYoutubeSoftly();
+      if (isMusicPlaying) {
+        userPausedMusic = true;
+        setMusicDrawerOpen(false);
+        if (ytPlayer && ytPlayerReady) {
+          try {
+            ytPlayer.pauseVideo();
+          } catch (_) {}
+        }
+        setMusicPlayingUI(false);
+      } else {
+        userPausedMusic = false;
+        playYoutubeSoftly(true);
       }
     });
 
@@ -1046,8 +1114,10 @@
         return;
       }
       if (isMusicPlaying) {
+        userPausedMusic = true;
         ytPlayer.pauseVideo();
       } else {
+        userPausedMusic = false;
         ytPlayer.playVideo();
       }
     });
@@ -1061,13 +1131,33 @@
     }
   }
 
-  function playYoutubeSoftly() {
+  function playYoutubeSoftly(showFallbackDrawerIfBlocked) {
     if (ytPlayer && ytPlayerReady) {
       try {
         ytPlayer.playVideo();
       } catch (_) {}
+
+      // On strict iOS Safari, if external playVideo() doesn't start within 1.4s, open compact drawer so user can tap Play directly
+      if (showFallbackDrawerIfBlocked) {
+        if (ytFallbackTimer) clearTimeout(ytFallbackTimer);
+        ytFallbackTimer = setTimeout(() => {
+          ytFallbackTimer = null;
+          if (!ytPlayer || userPausedMusic) return;
+          let st = -1;
+          try {
+            st = ytPlayer.getPlayerState();
+          } catch (_) {}
+          if (st !== 1 && st !== 3) {
+            setMusicDrawerOpen(true);
+            showToast("Chạm nút ▶ trên khung nhạc nhỏ để bật nhạc trên điện thoại nhé!", 3200);
+          }
+        }, 1400);
+      }
     } else {
       ytPendingPlay = true;
+      if (showFallbackDrawerIfBlocked) {
+        setMusicDrawerOpen(true);
+      }
     }
   }
 
@@ -1076,14 +1166,13 @@
     const fab = $("music-fab");
     const label = $("music-fab-label");
     const ytToggleText = $("music-yt-toggle-text");
+    const title = CONFIG.media.musicLabel || "Nhạc nền";
     if (fab) {
       fab.classList.toggle("is-playing", playing);
       fab.setAttribute("aria-pressed", playing ? "true" : "false");
     }
     if (label) {
-      label.textContent = playing
-        ? `Đang phát · ${CONFIG.media.musicLabel || "Nhạc nền"}`
-        : CONFIG.media.musicLabel || "Nhạc nền";
+      label.textContent = playing ? `⏸ ${title}` : `▶ ${title}`;
     }
     if (ytToggleText) {
       ytToggleText.textContent = playing ? "⏸ Tạm dừng" : "▶ Phát nhạc";
@@ -1106,11 +1195,11 @@
   }
 
   function tryStartMusicSoftly() {
-    if (isMusicPlaying) return;
+    if (isMusicPlaying || userPausedMusic) return;
     if (musicMode === "mp3") {
-      toggleLocalMp3();
+      toggleLocalMp3(false);
     } else if (musicMode === "youtube") {
-      playYoutubeSoftly();
+      playYoutubeSoftly(false);
     }
   }
 
