@@ -34,8 +34,12 @@
   let savedVouchers = loadJsonSet(STORAGE_KEYS.vouchers);
   let openedEnvelopes = loadJsonSet(STORAGE_KEYS.envelopes);
 
-  let musicAvailable = false;
+  let musicMode = "none"; // "none" | "mp3" | "youtube"
   let isMusicPlaying = false;
+  let isMusicDrawerOpen = false;
+  let ytPlayer = null;
+  let ytPlayerReady = false;
+  let ytPendingPlay = false;
 
   let cakeBlown = false;
   let micStream = null;
@@ -180,7 +184,9 @@
     $("video-subtitle").textContent = m.videoSubtitle;
     $("video-ph-title").textContent = m.videoPlaceholderTitle;
     $("video-ph-text").textContent = m.videoPlaceholderText;
-    $("music-fab-label").textContent = m.musicLabel;
+    $("music-fab-label").textContent = m.musicLabel || "Nhạc nền";
+    if ($("music-drawer-title")) $("music-drawer-title").textContent = m.musicTitle || m.musicLabel || "Nhạc nền";
+    if ($("music-drawer-artist")) $("music-drawer-artist").textContent = m.musicArtist || "";
 
     // Stage 2 copy
     const s2 = CONFIG.stage2;
@@ -922,22 +928,165 @@
       });
     }
 
+    const ytId = CONFIG.media && CONFIG.media.musicYoutubeId;
+
     if (musicSrc) {
       checkAssetExists(musicSrc, (exists) => {
-        if (!exists) return;
-        const audio = $("bg-audio");
-        const fab = $("music-fab");
-        audio.src = musicSrc;
-        audio.volume = 0.45;
-        musicAvailable = true;
-        fab.classList.remove("hidden");
-
-        fab.addEventListener("click", toggleMusic);
-        audio.addEventListener("error", () => {
-          musicAvailable = false;
-          fab.classList.add("hidden");
-        });
+        if (exists) {
+          initLocalMp3Music(musicSrc);
+        } else if (ytId) {
+          initYoutubeMusic(ytId);
+        }
       });
+    } else if (ytId) {
+      initYoutubeMusic(ytId);
+    }
+  }
+
+  function initLocalMp3Music(musicSrc) {
+    const audio = $("bg-audio");
+    const fab = $("music-fab");
+    audio.src = musicSrc;
+    audio.volume = 0.45;
+    musicMode = "mp3";
+    fab.classList.remove("hidden");
+
+    fab.addEventListener("click", toggleLocalMp3);
+    audio.addEventListener("error", () => {
+      musicMode = "none";
+      fab.classList.add("hidden");
+    });
+  }
+
+  function toggleLocalMp3() {
+    if (musicMode !== "mp3") return;
+    const audio = $("bg-audio");
+    if (audio.paused) {
+      audio
+        .play()
+        .then(() => setMusicPlayingUI(true))
+        .catch(() => {});
+    } else {
+      audio.pause();
+      setMusicPlayingUI(false);
+    }
+  }
+
+  function initYoutubeMusic(videoId) {
+    const fab = $("music-fab");
+    const drawer = $("music-drawer");
+    const minBtn = $("music-drawer-min-btn");
+    const ytToggleBtn = $("music-yt-toggle-btn");
+    if (!fab || !drawer) return;
+
+    musicMode = "youtube";
+    fab.classList.remove("hidden");
+
+    // Load YouTube IFrame Player API cleanly once
+    window.onYouTubeIframeAPIReady = function () {
+      if (ytPlayer) return;
+      ytPlayer = new window.YT.Player("yt-music-mount", {
+        videoId: videoId,
+        playerVars: {
+          playsinline: 1,
+          loop: 1,
+          playlist: videoId,
+          rel: 0,
+          modestbranding: 1,
+          controls: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: function (ev) {
+            ytPlayerReady = true;
+            try {
+              ev.target.setVolume(65);
+            } catch (_) {}
+            if (ytPendingPlay) {
+              ytPendingPlay = false;
+              try {
+                ev.target.playVideo();
+              } catch (_) {}
+            }
+          },
+          onStateChange: function (ev) {
+            // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
+            if (ev.data === 1) {
+              setMusicPlayingUI(true);
+            } else if (ev.data === 2 || ev.data === 0) {
+              setMusicPlayingUI(false);
+            }
+          }
+        }
+      });
+    };
+
+    if (window.YT && window.YT.Player) {
+      window.onYouTubeIframeAPIReady();
+    } else {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+
+    // Floating button toggles the mini music drawer (and tries to start playing on first open!)
+    fab.addEventListener("click", () => {
+      setMusicDrawerOpen(!isMusicDrawerOpen);
+      if (isMusicDrawerOpen && !isMusicPlaying) {
+        playYoutubeSoftly();
+      }
+    });
+
+    minBtn.addEventListener("click", () => setMusicDrawerOpen(false));
+
+    ytToggleBtn.addEventListener("click", () => {
+      if (!ytPlayer || !ytPlayerReady) {
+        ytPendingPlay = true;
+        return;
+      }
+      if (isMusicPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+    });
+  }
+
+  function setMusicDrawerOpen(open) {
+    isMusicDrawerOpen = open;
+    const drawer = $("music-drawer");
+    if (drawer) {
+      drawer.classList.toggle("is-open", open);
+    }
+  }
+
+  function playYoutubeSoftly() {
+    if (ytPlayer && ytPlayerReady) {
+      try {
+        ytPlayer.playVideo();
+      } catch (_) {}
+    } else {
+      ytPendingPlay = true;
+    }
+  }
+
+  function setMusicPlayingUI(playing) {
+    isMusicPlaying = playing;
+    const fab = $("music-fab");
+    const label = $("music-fab-label");
+    const ytToggleText = $("music-yt-toggle-text");
+    if (fab) {
+      fab.classList.toggle("is-playing", playing);
+      fab.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+    if (label) {
+      label.textContent = playing
+        ? `Đang phát · ${CONFIG.media.musicLabel || "Nhạc nền"}`
+        : CONFIG.media.musicLabel || "Nhạc nền";
+    }
+    if (ytToggleText) {
+      ytToggleText.textContent = playing ? "⏸ Tạm dừng" : "▶ Phát nhạc";
     }
   }
 
@@ -956,32 +1105,13 @@
       .catch(() => callback(false));
   }
 
-  function toggleMusic() {
-    if (!musicAvailable) return;
-    const audio = $("bg-audio");
-    const fab = $("music-fab");
-    if (audio.paused) {
-      audio
-        .play()
-        .then(() => {
-          isMusicPlaying = true;
-          fab.classList.add("is-playing");
-          fab.setAttribute("aria-pressed", "true");
-          $("music-fab-label").textContent = "Đang phát nhạc";
-        })
-        .catch(() => {});
-    } else {
-      audio.pause();
-      isMusicPlaying = false;
-      fab.classList.remove("is-playing");
-      fab.setAttribute("aria-pressed", "false");
-      $("music-fab-label").textContent = CONFIG.media.musicLabel || "Nhạc Giáng Sinh";
-    }
-  }
-
   function tryStartMusicSoftly() {
-    if (!musicAvailable || isMusicPlaying) return;
-    toggleMusic();
+    if (isMusicPlaying) return;
+    if (musicMode === "mp3") {
+      toggleLocalMp3();
+    } else if (musicMode === "youtube") {
+      playYoutubeSoftly();
+    }
   }
 
   // ---------- Digital Envelopes & Letter Modal ----------

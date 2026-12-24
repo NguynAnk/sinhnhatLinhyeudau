@@ -40,9 +40,9 @@ Mọi nội dung hiển thị đều nằm gọn trong **`js/config.js`**:
   2. Thêm, xóa hoặc đảo vị trí phần tử `{ src, caption, alt, category }` trong mảng `photos` của `js/config.js`.
   - Dùng `category: "portrait"` cho ảnh chân dung hoặc `category: "videocall"` cho ảnh gọi video.
   - Thêm `aspect: "wide"` nếu là ảnh ngang để giữ trọn khung hình.
-- **Thêm video kỷ niệm hoặc nhạc nền:**
-  - Chép file vào đúng đường dẫn `assets/video-recap.mp4` (hỗ trợ cả dọc 9:16 lẫn ngang 16:9) và/hoặc `assets/bg-music.mp3`.
-  - Web sẽ tự phát hiện file và hiển thị trình phát video / nút bật nhạc mà không cần sửa code.
+- **Nhạc nền & video kỷ niệm:**
+  - Mặc định trang đã gắn sẵn trình phát nhạc nền YouTube chính thức cho bài **"để dành cho em" — Dangrangto** (`musicYoutubeId: "3KakOqfMKbk"` trong `js/config.js`), có thể thu gọn mà nhạc vẫn phát xuyên suốt 7 màn quà.
+  - Nếu muốn dùng file MP3 trực tiếp hoặc video riêng, chỉ cần chép vào `assets/bg-music.mp3` (trang sẽ tự ưu tiên file MP3) và/hoặc `assets/video-recap.mp4` (hỗ trợ cả dọc 9:16 lẫn ngang 16:9).
 - **Chỉnh lời chúc, 4 lá thư, 4 thẻ đặc quyền:** Sửa trực tiếp các trường `stage1`, `stage2`, `envelopes`, `vouchers`, `footer` trong `js/config.js`.
 
 ---

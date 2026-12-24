@@ -70,7 +70,7 @@ window.GIFT_CONFIG = {
     initialVisiblePhotos: 12
   },
 
-  // 6. Media tùy chọn (nếu chưa chép file vào assets/ thì trang tự ẩn/hiển thị khung Giáng Sinh thẩm mỹ)
+  // 6. Media tùy chọn (nếu có assets/bg-music.mp3 sẽ ưu tiên phát MP3; mặc định dùng nhạc nền YouTube chính thức)
   media: {
     videoSrc: "assets/video-recap.mp4",
     videoTitle: "Thước phim kỷ niệm mùa đông",
@@ -79,7 +79,10 @@ window.GIFT_CONFIG = {
     videoPlaceholderText:
       "Dù lúc này chưa thể nắm tay em đi giữa trời đông Reutlingen, nhưng từng cuộc gọi video, từng nụ cười của em phía trên đã là thước phim ấm áp nhất năm nay với anh rồi.",
     musicSrc: "assets/bg-music.mp3",
-    musicLabel: "Nhạc Giáng Sinh"
+    musicYoutubeId: "3KakOqfMKbk",
+    musicTitle: "để dành cho em",
+    musicArtist: "Dangrangto",
+    musicLabel: "để dành cho em"
   },
 
   // 7. Toàn bộ 59 ảnh hợp lệ đã tối ưu trong assets/photos/
