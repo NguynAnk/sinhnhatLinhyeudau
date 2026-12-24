@@ -717,10 +717,12 @@
 
   function setupAlbum() {
     const photos = CONFIG.photos || [];
+    const snowCount = photos.filter((p) => p.category === "snow").length;
     const portraitCount = photos.filter((p) => p.category === "portrait").length;
     const callCount = photos.filter((p) => p.category === "videocall").length;
 
     $("count-all").textContent = photos.length;
+    if ($("count-snow")) $("count-snow").textContent = snowCount;
     $("count-portrait").textContent = portraitCount;
     $("count-videocall").textContent = callCount;
 

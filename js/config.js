@@ -88,8 +88,8 @@ window.GIFT_CONFIG = {
     birthdaySongHint: "Bấm nghe lúc nến đang sáng hoặc nghe ngay sau khi thổi tắt nến nhé"
   },
 
-  // 7. Toàn bộ 59 ảnh hợp lệ đã tối ưu trong assets/photos/
-  // category: "portrait" (Nét riêng của em) | "videocall" (Những lần gọi video)
+  // 7. Toàn bộ 80 ảnh hợp lệ đã tối ưu trong assets/photos/
+  // category: "snow" (Chiều tuyết 24/12) | "portrait" (Nét riêng của em) | "videocall" (Những lần gọi video)
   // aspect (tùy chọn): "wide" cho ảnh ngang để không cắt mất chi tiết hai bên
   // position (tùy chọn): "center" để căn giữa khung hình khi cần
   photos: [
@@ -105,6 +105,34 @@ window.GIFT_CONFIG = {
       alt: "Hai bàn tay của Linh và Nguyên Anh ghép thành hình trái tim qua màn hình gọi video",
       category: "videocall",
       aspect: "wide"
+    },
+    {
+      src: "assets/photos/linh-60.jpg",
+      caption: "Chiều 24/12 đi trượt tuyết bên Đức — trùm mũ áo phao nâu giữa rừng thông tuyết trắng mà xinh như tranh vẽ.",
+      alt: "Linh trùm mũ áo phao nâu nghiêng đầu xinh xắn giữa nền núi tuyết và rừng thông",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-61.jpg",
+      caption: "Khăn quàng caro đỏ nổi bật giữa mênh mông tuyết trắng chiều 24/12 — đúng không khí Giáng Sinh cổ tích luôn!",
+      alt: "Linh quàng khăn len caro đỏ đứng giữa nền tuyết trắng và núi rừng mùa đông",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-62.jpg",
+      caption: "Nụ cười rạng rỡ trên sườn tuyết chiều trước ngày sinh nhật — nhìn em vui thế này anh cũng thấy ấm lây.",
+      alt: "Linh cười tươi rạng rỡ trên sườn núi phủ tuyết trắng trong áo phao nâu",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-63.jpg",
+      caption: "Góc cận mặt giữa trời tuyết trắng xóa, ánh nhìn dịu dàng đến nao lòng.",
+      alt: "Chân dung cận mặt Linh trùm mũ áo phao nâu giữa khung cảnh núi tuyết",
+      category: "snow",
+      position: "center"
     },
     {
       src: "assets/photos/linh-03.jpg",
@@ -450,6 +478,125 @@ window.GIFT_CONFIG = {
       alt: "Linh cuốn lô tóc và chăm chú trang điểm chuẩn bị đi chơi trong cuộc gọi video",
       category: "videocall",
       position: "center"
+    },
+    {
+      src: "assets/photos/linh-64.jpg",
+      caption: "Nghiêng đầu tinh nghịch cùng chiếc khăn len đỏ giữa trời đông đầy tuyết.",
+      alt: "Linh nghiêng đầu tươi tắn với khăn quàng đỏ trên nền núi tuyết",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-65.jpg",
+      caption: "Hai tay giữ mũ áo phao vừa đáng yêu vừa tinh nghịch giữa rừng thông phủ tuyết.",
+      alt: "Linh đưa hai tay giữ mũ áo phao nâu dễ thương giữa nền tuyết trắng",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-66.jpg",
+      caption: "Một nụ cười khẽ dưới vòm mũ ấm áp — trời có lạnh mấy cũng chẳng ngăn được nét rạng ngời của em.",
+      alt: "Linh mỉm cười nhẹ nhìn lên trong chiếc áo phao nâu có mũ giữa trời tuyết",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-67.jpg",
+      caption: "Góc nghiêng bình yên giữa núi tuyết mùa đông, đẹp như một thước phim Giáng Sinh.",
+      alt: "Góc nghiêng dịu dàng của Linh trong áo phao nâu trước rừng thông phủ tuyết",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-68.jpg",
+      caption: "Đứng giữa khoảng trời tuyết trắng mênh mông, chiếc khăn đỏ của em trở thành điểm nhấn ấm áp nhất.",
+      alt: "Linh quàng khăn đỏ đứng giữa cánh đồng tuyết trắng và núi cao",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-69.jpg",
+      caption: "Rụt tay vào áo cho đỡ lạnh mà biểu cảm vẫn cưng hết nấc luôn.",
+      alt: "Linh co tay giữ ấm trong chiếc áo phao nâu lớn giữa nền tuyết",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-70.jpg",
+      caption: "Lấp ló dưới chiếc mũ áo phao to sụ, trông em nhỏ nhắn dễ thương gì đâu.",
+      alt: "Linh cúi nhẹ mặt dưới mũ áo phao nâu lớn giữa tuyết trắng",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-71.jpg",
+      caption: "Chiều 24/12 đi chơi trượt tuyết thật vui — nhìn nụ cười hiền này anh chỉ mong em luôn hạnh phúc như thế.",
+      alt: "Linh mỉm cười nhẹ nhàng trên triền dốc tuyết trắng",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-72.jpg",
+      caption: "Sải bước giữa nền tuyết trắng xóa, cô gái tuổi 21 thật tự do và rạng rỡ.",
+      alt: "Linh bước đi tự nhiên trên nền tuyết trắng với nền núi cao phía sau",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-73.jpg",
+      caption: "Đứng ngay ngắn giữa rừng thông tuyết trắng — một tấm ảnh mùa đông quá đỗi trong trẻo.",
+      alt: "Linh mặc áo phao nâu và quần jean đứng giữa khung cảnh núi tuyết",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-74.jpg",
+      caption: "Ngắm nhìn triền tuyết rộng mở trước mắt, bình yên như chính tâm hồn em.",
+      alt: "Linh đứng nghiêng ngắm nhìn khung cảnh núi tuyết trắng xóa",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-75.jpg",
+      caption: "Giữ chặt cổ áo cho ấm nhé — mùa đông bên đó lạnh lắm, nhớ chăm sóc bản thân thật kỹ nha em.",
+      alt: "Linh giữ cổ áo phao nâu đứng giữa nền tuyết trắng",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-76.jpg",
+      caption: "Đưa tay chỉnh lại chiếc mũ áo giữa gió đông — tự nhiên mà cuốn hút lạ thường.",
+      alt: "Linh đưa tay chỉnh mũ áo phao giữa nền rừng thông phủ tuyết",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-77.jpg",
+      caption: "Núi tuyết hùng vĩ phía sau cũng chỉ làm nền cho nét xinh xắn của cô gái anh thương.",
+      alt: "Linh đứng thư thái giữa không gian núi tuyết mùa đông",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-78.jpg",
+      caption: "Say sưa chụp lại khung cảnh tuyết đẹp — còn anh thì chỉ muốn lưu lại khoảnh khắc chụp em thôi.",
+      alt: "Linh giơ máy ảnh chụp lại khung cảnh núi tuyết xung quanh",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-79.jpg",
+      caption: "Quay lại một nhịp giữa buổi chiều đi chơi tuyết — khoảnh khắc đời thường mà đẹp xao xuyến.",
+      alt: "Linh cầm điện thoại xoay người nhẹ giữa khung cảnh tuyết trắng",
+      category: "snow",
+      position: "center"
+    },
+    {
+      src: "assets/photos/linh-80.jpg",
+      caption: "Khép lại buổi chiều tuyết 24/12 thật đẹp — chúc cho tuổi 21 của em sẽ có thêm thật nhiều chuyến đi vui như hôm nay.",
+      alt: "Linh đứng yên bình trên triền tuyết trắng nhìn về phía dãy núi mùa đông",
+      category: "snow",
+      position: "center"
     }
   ],
 
@@ -607,7 +754,7 @@ window.GIFT_CONFIG = {
       icon: "🎄",
       title: "Lời chào Giáng Sinh & Tuổi 21",
       subtitle: "Chân dung Giáng Sinh & lời chúc lúc 00:00 tại Reutlingen",
-      nextLabel: "Mở món quà tiếp theo: Album 59 khoảnh khắc →"
+      nextLabel: "Mở món quà tiếp theo: Album 80 khoảnh khắc →"
     },
     {
       id: "q1_album",
@@ -615,7 +762,7 @@ window.GIFT_CONFIG = {
       code: "Màn 1.2",
       icon: "📸",
       title: "Album kỷ niệm của em",
-      subtitle: "59 bức ảnh Polaroid & những lần gọi video thương nhớ",
+      subtitle: "80 bức ảnh Polaroid, chiều tuyết 24/12 & những lần gọi video",
       nextLabel: "Mở món quà tiếp theo: Thước phim mùa đông →"
     },
     {

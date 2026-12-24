@@ -2,7 +2,7 @@
 
 Trang web tĩnh (single-page web app) mang không khí Giáng Sinh mùa đông ấm áp, hiển thị đồng thời **2 múi giờ Việt Nam (`Asia/Ho_Chi_Minh`) & Đức (`Europe/Berlin`)**, tự động mở khóa hành trình **7 món quà nối tiếp nhau kiểu Menu Game** đúng lúc **`00:00` ngày `25/12/2026` giờ Đức (`06:00` sáng `25/12` tại TP. Hồ Chí Minh)**:
 
-- **Chặng 1 (Đêm Giáng Sinh & Kỷ Niệm):** `Màn 1.1` Lời chào lúc 00:00 & chân dung → `Màn 1.2` Album 59 ảnh Polaroid → `Màn 1.3` Thước phim mùa đông → `Màn 1.4` Hai phong thư đầu.
+- **Chặng 1 (Đêm Giáng Sinh & Kỷ Niệm):** `Màn 1.1` Lời chào lúc 00:00 & chân dung → `Màn 1.2` Album 80 ảnh Polaroid (kèm bộ ảnh đi chơi trượt tuyết chiều 24/12) → `Màn 1.3` Thước phim mùa đông → `Màn 1.4` Hai phong thư đầu.
 - **Chặng 2 (Cao trào Tuổi 21 — tự mở ngay sau khi hoàn thành `Màn 1.4`):** `Màn 2.1` Thổi nến bánh kem tuổi 21 → `Màn 2.2` Hai phong thư Tuổi 21 → `Màn 2.3` 4 Phiếu Đặc Quyền lật thẻ 3D.
 
 Mọi màn quà đã mở đều được lưu tự động trên máy của Linh (`localStorage`) để em có thể quay lại Menu xem lại bất cứ lúc nào.
@@ -20,7 +20,7 @@ Mọi màn quà đã mở đều được lưu tự động trên máy của Lin
 │   ├── config.js       # Toàn bộ nội dung chữ, mốc giờ, ảnh, 4 lá thư, 4 phiếu đặc quyền
 │   └── app.js          # Đồng hồ đôi, đếm ngược tự mở khóa, lightbox, thổi nến, tuyết & confetti
 ├── assets/
-│   ├── photos/         # 59 ảnh của Linh đã xoay đúng chiều, xóa EXIF & tối ưu dung lượng (linh-01.jpg → linh-59.jpg)
+│   ├── photos/         # 80 ảnh của Linh đã xoay đúng chiều, xóa EXIF & tối ưu dung lượng (linh-01.jpg → linh-80.jpg)
 │   ├── audio/          # 5 bản ghi âm giọng Nguyên Anh (thu-01.m4a → thu-04.m4a & hat-mung-sinh-nhat.m4a)
 │   ├── video-recap.mp4 # (Tùy chọn) Video kỷ niệm — nếu chưa có, web tự hiển thị khung Giáng Sinh thẩm mỹ
 │   └── bg-music.mp3    # (Tùy chọn) Nhạc nền MP3 — nếu chưa có, trang tự phát YouTube chính thức "để dành cho em"
