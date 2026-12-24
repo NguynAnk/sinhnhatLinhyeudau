@@ -115,8 +115,8 @@ window.GIFT_CONFIG = {
     },
     {
       src: "assets/photos/linh-61.jpg",
-      caption: "Khăn quàng caro đỏ nổi bật giữa mênh mông tuyết trắng chiều 24/12 — đúng không khí Giáng Sinh cổ tích luôn!",
-      alt: "Linh quàng khăn len caro đỏ đứng giữa nền tuyết trắng và núi rừng mùa đông",
+      caption: "Chiếc khăn cổ anh tặng trước lúc em lên máy bay sang Đức, chiều 24/12 vẫn theo em lên tận núi tuyết trắng — nhìn thấy mà ấm lòng quá chừng.",
+      alt: "Linh quàng chiếc khăn cổ caro đỏ Nguyên Anh tặng đứng giữa nền tuyết trắng và núi rừng mùa đông",
       category: "snow",
       position: "center"
     },
@@ -154,8 +154,8 @@ window.GIFT_CONFIG = {
     },
     {
       src: "assets/photos/linh-06.jpg",
-      caption: "Quấn chiếc khăn đỏ ấm thật kỹ kẻo gió lạnh bên đó làm em ho nhé.",
-      alt: "Linh quấn khăn len caro đỏ trong cuộc gọi video mùa đông",
+      caption: "Quấn thật kỹ chiếc khăn anh tặng trước ngày em bay sang Đức nhé — trời lạnh mấy cũng để nó thay anh giữ ấm cho em.",
+      alt: "Linh quấn chiếc khăn cổ caro đỏ Nguyên Anh tặng trong cuộc gọi video mùa đông",
       category: "videocall"
     },
     {
@@ -191,8 +191,8 @@ window.GIFT_CONFIG = {
     },
     {
       src: "assets/photos/linh-12.jpg",
-      caption: "Áo len dày, khăn quàng đỏ — chỉ nhìn thôi đã thấy không khí Giáng Sinh ùa về.",
-      alt: "Linh chụp gương trong áo len tối màu và khăn quàng đỏ",
+      caption: "Áo len dày quấn thêm chiếc khăn kỷ niệm hôm chia xa — em giữ gìn cẩn thận thế này làm anh xúc động lắm.",
+      alt: "Linh chụp gương trong áo len tối màu và chiếc khăn cổ đỏ Nguyên Anh tặng",
       category: "portrait"
     },
     {
@@ -239,8 +239,8 @@ window.GIFT_CONFIG = {
     },
     {
       src: "assets/photos/linh-20.jpg",
-      caption: "Chuẩn bị ra ngoài nhớ mặc thật ấm nhé, anh đứng đầu dây bên này duyệt đồ cho em.",
-      alt: "Linh mặc đồ mùa đông quấn khăn đỏ trong cuộc gọi video",
+      caption: "Đi đâu em cũng mang theo chiếc khăn anh tặng cho đỡ lạnh — ở đầu dây bên này anh duyệt đồ mà thấy thương gì đâu.",
+      alt: "Linh mặc đồ mùa đông quấn chiếc khăn đỏ Nguyên Anh tặng trong cuộc gọi video",
       category: "videocall"
     },
     {
@@ -481,8 +481,8 @@ window.GIFT_CONFIG = {
     },
     {
       src: "assets/photos/linh-64.jpg",
-      caption: "Nghiêng đầu tinh nghịch cùng chiếc khăn len đỏ giữa trời đông đầy tuyết.",
-      alt: "Linh nghiêng đầu tươi tắn với khăn quàng đỏ trên nền núi tuyết",
+      caption: "Nghiêng đầu tinh nghịch cùng chiếc khăn anh tặng giữa trời đông đầy tuyết — như thể anh cũng đang đi chơi cùng em vậy.",
+      alt: "Linh nghiêng đầu tươi tắn với chiếc khăn cổ đỏ Nguyên Anh tặng trên nền núi tuyết",
       category: "snow",
       position: "center"
     },
@@ -509,8 +509,8 @@ window.GIFT_CONFIG = {
     },
     {
       src: "assets/photos/linh-68.jpg",
-      caption: "Đứng giữa khoảng trời tuyết trắng mênh mông, chiếc khăn đỏ của em trở thành điểm nhấn ấm áp nhất.",
-      alt: "Linh quàng khăn đỏ đứng giữa cánh đồng tuyết trắng và núi cao",
+      caption: "Giữa khoảng trời tuyết trắng mênh mông, thấy em vẫn quàng kỹ chiếc khăn anh gửi hôm chia xa mà thương em biết bao nhiêu.",
+      alt: "Linh quàng chiếc khăn cổ đỏ Nguyên Anh tặng đứng giữa cánh đồng tuyết trắng và núi cao",
       category: "snow",
       position: "center"
     },
