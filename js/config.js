@@ -534,56 +534,56 @@ window.GIFT_CONFIG = {
       "Chúc mừng Linh chính thức bước sang tuổi 21 thật rạng rỡ! Cầu chúc Chúa ban thật nhiều sức khỏe, bình an, niềm vui và mọi ơn lành xuống trên em trong năm mới của cuộc đời.",
     envelopesTitle: "Hai phong thư dành riêng cho tuổi 21",
     envelopesSubtitle: "Mở khóa đúng khoảnh khắc em chính thức sang tuổi mới tại Đức.",
-    vouchersTitle: "4 Phiếu Đặc Quyền — Hẹn Ngày Gặp Lại",
+    vouchersTitle: "4 Phiếu Đặc Quyền — Trọn 3 Tuần Hẹn Gặp Lại",
     vouchersSubtitle:
-      "Chạm vào từng tấm thẻ để lật mặt sau và lưu lại vào túi kỷ niệm. Tất cả đều có hiệu lực trọn đời mỗi khi em về Việt Nam hoặc ngay lúc em cần."
+      "Chạm vào từng tấm thẻ để lật mặt sau và lưu vào túi kỷ niệm. Không chỉ 1 lần — cả 3 tuần năm sau em về Việt Nam và mỗi ngày bên nhau, thẻ nào cũng có hiệu lực không giới hạn!"
   },
 
-  // 10. Bộ 4 Phiếu Đặc Quyền lật thẻ 3D
+  // 10. Bộ 4 Phiếu Đặc Quyền lật thẻ 3D (dùng mỗi ngày suốt 3 tuần về VN & trọn đời không giới hạn)
   vouchers: [
     {
       id: "voucher-food",
       number: "No. 01",
       icon: "utensils",
-      frontTitle: "1 chầu ăn ngon không giới hạn",
-      frontSub: "Anh bao trọn gói khi em về Việt Nam",
-      backTitle: "Tiệc ngon mừng em về nhà",
+      frontTitle: "Chở em đi ăn ngon mỗi ngày",
+      frontSub: "Trọn 3 tuần em về Việt Nam — anh bao trọn không giới hạn",
+      backTitle: "Ăn thả ga suốt 3 tuần về nhà",
       backDesc:
-        "Thèm món gì ở Sài Gòn — từ hàng quán lề đường tới tiệm ngon em thích — cứ lên danh sách, anh chở đi ăn thả ga và thanh toán trọn bộ không giới hạn ngân sách.",
-      validity: "Dùng ngay chuyến em về Việt Nam tới"
+        "Không chỉ một bữa, mà ngày nào trong suốt 3 tuần em về Việt Nam anh cũng sẵn sàng chở em đi ăn mọi món em thèm — từ quán quen lề đường đến tiệm ngon em thích, anh lo trọn gói không giới hạn số lần.",
+      validity: "Dùng mỗi ngày suốt 3 tuần em về VN"
     },
     {
       id: "voucher-saigon",
       number: "No. 02",
       icon: "scooter",
-      frontTitle: "1 buổi chở em đi dạo hóng gió khắp Sài Gòn",
-      frontSub: "Tài xế riêng chạy chậm theo nhịp em thích",
-      backTitle: "Vòng quanh Sài Gòn buổi tối",
+      frontTitle: "Chở em đi chơi & hóng gió khắp Sài Gòn",
+      frontSub: "Tài xế riêng túc trực mỗi ngày theo nhịp em thích",
+      backTitle: "Đi chơi mọi lúc em muốn",
       backDesc:
-        "Không vội vã, không lịch trình gấp gáp. Anh làm tài xế riêng chở em đi hóng gió qua những con đường em nhớ, ghé dừng lại bất cứ góc quán nào em muốn.",
-      validity: "Đặt lịch lúc nào anh cũng sẵn sàng"
+        "Cả 3 tuần em về, anh làm tài xế riêng chở em đi chơi, đi dạo hóng gió khắp các con đường Sài Gòn, ghé bất cứ góc quán hay điểm hẹn nào em muốn mà chẳng cần vội vã.",
+      validity: "Không giới hạn số buổi · Em rảnh là mình đi"
     },
     {
       id: "voucher-listen",
       number: "No. 03",
       icon: "headphones",
-      frontTitle: "1 thẻ ưu tiên lắng nghe em tâm sự",
-      frontSub: "Bất kể lệch nhau 6 tiếng múi giờ",
-      backTitle: "Đường dây nóng luôn mở vì em",
+      frontTitle: "Lắng nghe em tâm sự mỗi ngày",
+      frontSub: "Bất kể lệch 6 tiếng hay lúc hai đứa ở cạnh nhau",
+      backTitle: "Đường dây ưu tiên luôn mở vì em",
       backDesc:
-        "Dù bên anh đang sáng sớm hay đêm muộn, chỉ cần em muốn kể chuyện vui, chuyện buồn hay đơn giản là im lặng cùng nhau sau ca trực, anh luôn ưu tiên lắng nghe em đầu tiên.",
+        "Không chỉ một lần mà là mỗi ngày — dù đang xa nhau 6 tiếng múi giờ hay những ngày em về Việt Nam, chỉ cần em muốn kể chuyện vui buồn sau ca trực hay im lặng cạnh nhau, anh luôn ưu tiên lắng nghe em đầu tiên.",
       validity: "Có hiệu lực mỗi ngày · Không giới hạn số lần"
     },
     {
       id: "voucher-date",
       number: "No. 04",
-      icon: "calendar",
-      frontTitle: "1 buổi hẹn bù 365 ngày xa nhau",
-      frontSub: "Em toàn quyền chọn lịch và địa điểm",
-      backTitle: "Ngày trọn vẹn chỉ dành cho hai đứa",
+      icon: "gift",
+      frontTitle: "Đi date & tặng quà bù 365 ngày xa nhau",
+      frontSub: "Trọn 3 tuần bên nhau — em toàn quyền chọn lịch và địa điểm",
+      backTitle: "Những buổi hẹn & món quà dành riêng cho em",
       backDesc:
-        "Bù lại cả năm dài nhìn nhau qua màn hình điện thoại. Em toàn quyền quyết định đi đâu, làm gì, ăn gì và ở lại lâu đến mấy — anh chỉ việc có mặt thật trọn vẹn bên em.",
-      validity: "Quyền ưu tiên tuyệt đối của Linh"
+        "Mỗi năm mình chỉ gặp nhau khoảng 3 tuần, nên ngày nào cũng có thể là một buổi hẹn hò thật đẹp. Anh muốn cùng em đi date, tặng em những món quà nhỏ em thích và bù đắp thật trọn vẹn cho cả năm dài xa cách.",
+      validity: "Toàn quyền ưu tiên của Linh suốt 3 tuần về VN"
     }
   ],
 
