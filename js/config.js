@@ -82,7 +82,10 @@ window.GIFT_CONFIG = {
     musicYoutubeId: "3KakOqfMKbk",
     musicTitle: "để dành cho em",
     musicArtist: "Dangrangto",
-    musicLabel: "để dành cho em"
+    musicLabel: "để dành cho em",
+    birthdaySongSrc: "assets/audio/hat-mung-sinh-nhat.m4a",
+    birthdaySongTitle: "Anh hát chúc mừng sinh nhật tuổi 21 của em",
+    birthdaySongHint: "Bấm nghe lúc nến đang sáng hoặc nghe ngay sau khi thổi tắt nến nhé"
   },
 
   // 7. Toàn bộ 59 ảnh hợp lệ đã tối ưu trong assets/photos/
@@ -459,6 +462,8 @@ window.GIFT_CONFIG = {
       tag: "Dành cho những ca trực mệt",
       title: "Mở ra khi em vừa tan ca trực mệt nhoài",
       preview: "Gửi cô điều dưỡng nhỏ kiên cường của anh — hôm nay em đã vất vả nhiều rồi...",
+      voiceSrc: "assets/audio/thu-01.m4a",
+      voiceLabel: "Nghe giọng anh đọc bức thư số 1",
       salutation: "Linh thương của anh,",
       paragraphs: [
         "Nếu em đang mở lá thư này sau một ca trực dài, việc đầu tiên anh muốn em làm là đặt điện thoại xuống vài giây, thả lỏng hai vai và thở ra một hơi thật sâu nhé.",
@@ -476,6 +481,8 @@ window.GIFT_CONFIG = {
       tag: "Một cái ôm từ TP. Hồ Chí Minh",
       title: "Mở ra khi em thấy nhớ nhà",
       preview: "Gửi sang Reutlingen một cái ôm thật chặt giữa mùa đông...",
+      voiceSrc: "assets/audio/thu-02.m4a",
+      voiceLabel: "Nghe giọng anh đọc bức thư số 2",
       salutation: "Gửi em giữa mùa đông Reutlingen,",
       paragraphs: [
         "Những dịp lễ cuối năm, nhất là Giáng Sinh và sinh nhật, ai đi xa cũng dễ chạnh lòng nhớ gia đình, nhớ không khí ấm áp quen thuộc ở nhà. Anh biết em thương mẹ rất nhiều và lúc nào cũng nghĩ cách phụ giúp, lo lắng cho mẹ từ xa.",
@@ -493,6 +500,8 @@ window.GIFT_CONFIG = {
       tag: "Lời cầu nguyện tuổi 21",
       title: "Mở ra khi em cần một lời cầu nguyện bình an",
       preview: "Một lời cầu nguyện nhỏ, dịu dàng dâng lên Chúa cho tuổi 21 của em...",
+      voiceSrc: "assets/audio/thu-03.m4a",
+      voiceLabel: "Nghe giọng anh đọc lời cầu nguyện",
       salutation: "Linh yêu quý của anh,",
       paragraphs: [
         "Tối nào trước khi ngủ anh cũng thầm cầu nguyện cho em. Anh vẫn luôn biết ơn vì dù em theo Công Giáo còn anh theo Tin Lành, hai đứa mình chưa bao giờ để sự khác biệt làm khoảng cách, mà luôn chọn tôn trọng, lắng nghe và thương nhau thật tử tế trước mặt Chúa.",
@@ -510,6 +519,8 @@ window.GIFT_CONFIG = {
       tag: "Lời hứa âm thầm từ Sài Gòn",
       title: "Mở ra khi em tò mò anh đang cố gắng vì điều gì",
       preview: "Về những ngày anh miệt mài học tập ở TP. Hồ Chí Minh và câu hỏi ngày trước của em...",
+      voiceSrc: "assets/audio/thu-04.m4a",
+      voiceLabel: "Nghe giọng anh đọc bức thư số 4",
       salutation: "Gửi cô gái anh luôn hướng về,",
       paragraphs: [
         "Anh vẫn nhớ lần em nhẹ nhàng hỏi anh rằng liệu sau này anh có muốn sang Đức không. Câu hỏi đó anh không xem là lời nói vui thoảng qua, mà giữ rất kỹ trong lòng làm động lực cho mình mỗi ngày.",

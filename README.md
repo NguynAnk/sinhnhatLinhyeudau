@@ -21,8 +21,9 @@ Mọi màn quà đã mở đều được lưu tự động trên máy của Lin
 │   └── app.js          # Đồng hồ đôi, đếm ngược tự mở khóa, lightbox, thổi nến, tuyết & confetti
 ├── assets/
 │   ├── photos/         # 59 ảnh của Linh đã xoay đúng chiều, xóa EXIF & tối ưu dung lượng (linh-01.jpg → linh-59.jpg)
+│   ├── audio/          # 5 bản ghi âm giọng Nguyên Anh (thu-01.m4a → thu-04.m4a & hat-mung-sinh-nhat.m4a)
 │   ├── video-recap.mp4 # (Tùy chọn) Video kỷ niệm — nếu chưa có, web tự hiển thị khung Giáng Sinh thẩm mỹ
-│   └── bg-music.mp3    # (Tùy chọn) Nhạc nền ấm áp — nếu chưa có, nút bật nhạc tự ẩn gọn
+│   └── bg-music.mp3    # (Tùy chọn) Nhạc nền MP3 — nếu chưa có, trang tự phát YouTube chính thức "để dành cho em"
 ├── .gitignore          # Loại sẵn file ảnh gốc chưa lọc và Photos-1-001.zip khỏi Git
 └── .vercelignore       # Loại sẵn file gốc ở thư mục root khi deploy lên Vercel
 ```

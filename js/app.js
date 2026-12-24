@@ -37,6 +37,7 @@
   let musicMode = "none"; // "none" | "mp3" | "youtube"
   let isMusicPlaying = false;
   let userPausedMusic = false;
+  let bgMusicSuspendedForVoice = false;
   let isMusicDrawerOpen = false;
   let ytPlayer = null;
   let ytPlayerReady = false;
@@ -189,6 +190,8 @@
     $("music-fab-label").textContent = m.musicLabel || "Nhạc nền";
     if ($("music-drawer-title")) $("music-drawer-title").textContent = m.musicTitle || m.musicLabel || "Nhạc nền";
     if ($("music-drawer-artist")) $("music-drawer-artist").textContent = m.musicArtist || "";
+    if ($("bday-voice-title") && m.birthdaySongTitle) $("bday-voice-title").textContent = m.birthdaySongTitle;
+    if ($("bday-voice-hint") && m.birthdaySongHint) $("bday-voice-hint").textContent = m.birthdaySongHint;
 
     // Stage 2 copy
     const s2 = CONFIG.stage2;
@@ -611,6 +614,10 @@
     const quest = getQuestById(questId);
     if (!quest) return;
 
+    if (activeQuestId === "q2_cake" && questId !== "q2_cake") {
+      stopBirthdayVoice(true);
+    }
+
     activeQuestId = questId;
     $("hub-view").classList.add("hidden");
     $("quest-stage-view").classList.remove("hidden");
@@ -629,6 +636,7 @@
 
   function closeQuestToHub() {
     stopMicListening();
+    stopBirthdayVoice(true);
     activeQuestId = null;
     $("quest-stage-view").classList.add("hidden");
     $("hub-view").classList.remove("hidden");
@@ -985,11 +993,15 @@
 
   function bindFirstGestureAutoplay() {
     const onFirstInteraction = (e) => {
-      // Do not fight an explicit click on the music toggle button itself
-      if (e.target && e.target.closest && e.target.closest("#music-fab, #music-drawer")) {
+      // Do not fight explicit clicks on music toggle, voice players, or cake blow button
+      if (
+        e.target &&
+        e.target.closest &&
+        e.target.closest("#music-fab, #music-drawer, #letter-voice-card, #birthday-voice-card, #blow-btn")
+      ) {
         return;
       }
-      if (userPausedMusic || isMusicPlaying) {
+      if (userPausedMusic || isMusicPlaying || isAnyVoicePlaying()) {
         cleanup();
         return;
       }
@@ -1093,6 +1105,7 @@
     fab.addEventListener("click", () => {
       if (isMusicPlaying) {
         userPausedMusic = true;
+        bgMusicSuspendedForVoice = false;
         setMusicDrawerOpen(false);
         if (ytPlayer && ytPlayerReady) {
           try {
@@ -1102,6 +1115,9 @@
         setMusicPlayingUI(false);
       } else {
         userPausedMusic = false;
+        bgMusicSuspendedForVoice = false;
+        stopLetterVoice(false);
+        stopBirthdayVoice(false);
         playYoutubeSoftly(true);
       }
     });
@@ -1195,12 +1211,184 @@
   }
 
   function tryStartMusicSoftly() {
-    if (isMusicPlaying || userPausedMusic) return;
+    if (isMusicPlaying || userPausedMusic || isAnyVoicePlaying()) return;
     if (musicMode === "mp3") {
       toggleLocalMp3(false);
     } else if (musicMode === "youtube") {
       playYoutubeSoftly(false);
     }
+  }
+
+  function isAnyVoicePlaying() {
+    const lv = $("letter-voice-audio");
+    const bv = $("bday-voice-audio");
+    return (lv && !lv.paused) || (bv && !bv.paused);
+  }
+
+  function pauseBgMusicForVoice() {
+    if (!isMusicPlaying) return;
+    bgMusicSuspendedForVoice = true;
+    if (musicMode === "mp3") {
+      const audio = $("bg-audio");
+      if (audio && !audio.paused) audio.pause();
+      setMusicPlayingUI(false);
+    } else if (musicMode === "youtube" && ytPlayer && ytPlayerReady) {
+      try {
+        ytPlayer.pauseVideo();
+      } catch (_) {}
+      setMusicPlayingUI(false);
+    }
+  }
+
+  function resumeBgMusicAfterVoice() {
+    if (!bgMusicSuspendedForVoice || userPausedMusic || isAnyVoicePlaying()) return;
+    bgMusicSuspendedForVoice = false;
+    if (musicMode === "mp3") {
+      const audio = $("bg-audio");
+      if (audio) {
+        audio.play().then(() => setMusicPlayingUI(true)).catch(() => {});
+      }
+    } else if (musicMode === "youtube") {
+      playYoutubeSoftly(false);
+    }
+  }
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  // ---------- Voice Players (4 Letter Voice Notes + 1 Birthday Singing Track) ----------
+  function bindCustomVoicePlayer(opts) {
+    const audio = $(opts.audioId);
+    const card = $(opts.cardId);
+    const playBtn = $(opts.playBtnId);
+    const iconPlay = $(opts.iconPlayId);
+    const iconPause = $(opts.iconPauseId);
+    const seek = $(opts.seekId);
+    const timeEl = $(opts.timeId);
+    if (!audio || !card || !playBtn || !seek || !timeEl) return;
+
+    function syncUI() {
+      const playing = !audio.paused && !audio.ended;
+      card.classList.toggle("is-voice-playing", playing);
+      iconPlay.classList.toggle("hidden", playing);
+      iconPause.classList.toggle("hidden", !playing);
+      const cur = audio.currentTime || 0;
+      const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+      seek.value = dur > 0 ? String((cur / dur) * 100) : "0";
+      timeEl.textContent = `${formatAudioTime(cur)} / ${formatAudioTime(dur)}`;
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (!audio.src) return;
+      if (audio.paused) {
+        if (opts.onBeforePlay) opts.onBeforePlay();
+        pauseBgMusicForVoice();
+        audio.play().catch(() => {
+          showToast("Chạm lại nút ▶ để phát bản ghi âm nhé!");
+        });
+      } else {
+        audio.pause();
+        resumeBgMusicAfterVoice();
+      }
+    });
+
+    seek.addEventListener("input", () => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+      syncUI();
+    });
+
+    audio.addEventListener("loadedmetadata", syncUI);
+    audio.addEventListener("timeupdate", syncUI);
+    audio.addEventListener("play", syncUI);
+    audio.addEventListener("pause", syncUI);
+    audio.addEventListener("ended", () => {
+      syncUI();
+      resumeBgMusicAfterVoice();
+    });
+  }
+
+  function setupVoicePlayers() {
+    bindCustomVoicePlayer({
+      audioId: "letter-voice-audio",
+      cardId: "letter-voice-card",
+      playBtnId: "letter-voice-play-btn",
+      iconPlayId: "letter-voice-icon-play",
+      iconPauseId: "letter-voice-icon-pause",
+      seekId: "letter-voice-seek",
+      timeId: "letter-voice-time",
+      onBeforePlay: () => stopBirthdayVoice(false)
+    });
+
+    bindCustomVoicePlayer({
+      audioId: "bday-voice-audio",
+      cardId: "birthday-voice-card",
+      playBtnId: "bday-voice-play-btn",
+      iconPlayId: "bday-voice-icon-play",
+      iconPauseId: "bday-voice-icon-pause",
+      seekId: "bday-voice-seek",
+      timeId: "bday-voice-time",
+      onBeforePlay: () => stopLetterVoice(false)
+    });
+
+    // Load Birthday Singing Voice Track
+    const bdaySrc = CONFIG.media && CONFIG.media.birthdaySongSrc;
+    const bdayCard = $("birthday-voice-card");
+    const bdayAudio = $("bday-voice-audio");
+    if (bdaySrc && bdayAudio && bdayCard) {
+      bdayAudio.src = bdaySrc;
+      bdayCard.classList.remove("hidden");
+    } else if (bdayCard) {
+      bdayCard.classList.add("hidden");
+    }
+  }
+
+  function stopLetterVoice(shouldResumeBg) {
+    const audio = $("letter-voice-audio");
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+    }
+    try {
+      audio.currentTime = 0;
+    } catch (_) {}
+    if (shouldResumeBg) {
+      resumeBgMusicAfterVoice();
+    }
+  }
+
+  function stopBirthdayVoice(shouldResumeBg) {
+    const audio = $("bday-voice-audio");
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+    }
+    try {
+      audio.currentTime = 0;
+    } catch (_) {}
+    if (shouldResumeBg) {
+      resumeBgMusicAfterVoice();
+    }
+  }
+
+  function playBirthdaySongOnBlow() {
+    const bdayAudio = $("bday-voice-audio");
+    if (!bdayAudio || !bdayAudio.src) {
+      tryStartMusicSoftly();
+      return;
+    }
+    // If already playing (e.g. Linh started listening while candles were lit), let it continue seamlessly!
+    if (!bdayAudio.paused) return;
+    stopLetterVoice(false);
+    pauseBgMusicForVoice();
+    try {
+      bdayAudio.currentTime = 0;
+    } catch (_) {}
+    bdayAudio.play().catch(() => {});
   }
 
   // ---------- Digital Envelopes & Letter Modal ----------
@@ -1246,6 +1434,14 @@
               <p class="mt-2 text-xs leading-relaxed text-[#5c363e] sm:text-sm">
                 ${escapeHtml(env.preview)}
               </p>
+              ${
+                env.voiceSrc
+                  ? `<div class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[#86182c]/20 bg-[#86182c]/8 px-2.5 py-0.5 text-[11px] font-medium text-[#7a1b2e]">
+                      <span>🎙️</span>
+                      <span>Đọc chữ &amp; nghe giọng anh đọc</span>
+                    </div>`
+                  : ""
+              }
             </div>
           </button>
         `;
@@ -1271,6 +1467,27 @@
     $("letter-modal-closing").textContent = env.closing;
     $("letter-modal-signature").textContent = env.signature;
 
+    // Configure optional parallel voice recording for this letter
+    const voiceCard = $("letter-voice-card");
+    const voiceAudio = $("letter-voice-audio");
+    const voiceLabel = $("letter-voice-label");
+    stopLetterVoice(false);
+    if (env.voiceSrc && voiceCard && voiceAudio) {
+      voiceCard.classList.remove("hidden");
+      voiceCard.classList.remove("is-voice-playing");
+      if (voiceLabel) {
+        voiceLabel.textContent = `🎙️ ${env.voiceLabel || "Nghe giọng anh đọc bức thư này"}`;
+      }
+      $("letter-voice-icon-play").classList.remove("hidden");
+      $("letter-voice-icon-pause").classList.add("hidden");
+      $("letter-voice-seek").value = "0";
+      $("letter-voice-time").textContent = "0:00 / 0:00";
+      voiceAudio.src = env.voiceSrc;
+      voiceAudio.load();
+    } else if (voiceCard) {
+      voiceCard.classList.add("hidden");
+    }
+
     const modal = $("letter-modal");
     modal.classList.remove("hidden");
     modal.classList.add("flex");
@@ -1284,6 +1501,7 @@
   }
 
   function closeLetterModal() {
+    stopLetterVoice(true);
     const modal = $("letter-modal");
     modal.classList.add("hidden");
     modal.classList.remove("flex");
@@ -1334,7 +1552,8 @@
       showToast("✦ Điều ước đã gửi đi — Màn 2.2 (Hai phong thư Tuổi 21) đã mở khóa!", 4200);
     }
 
-    tryStartMusicSoftly();
+    // Play Nguyên Anh's Happy Birthday singing recording right when the candles go out!
+    playBirthdaySongOnBlow();
   }
 
   function relightCandles() {
@@ -1806,6 +2025,7 @@
     setupLetterModal();
     setupCake();
     renderVouchers();
+    setupVoicePlayers();
     setupOptionalMedia();
     setupKeyboardShortcuts();
     startSnowfall();
